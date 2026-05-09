@@ -1,0 +1,395 @@
+{
+  "generated": "2026-05-09",
+  "model_r2": 0.1429,
+  "model_adj_r2": 0.1313,
+  "sydney_median_price": 1235000.0,
+  "suburbs_analysed": 605,
+  "top_30_suburbs": [
+    {
+      "rank": 1,
+      "suburb": "Northwood",
+      "postcode": 2066,
+      "region": "Inner West",
+      "growth_score": 100.0,
+      "current_median": 4852500.0,
+      "yoy_2024": 0.52,
+      "yoy_2023": -1.52,
+      "acceleration_pp": 2.04
+    },
+    {
+      "rank": 2,
+      "suburb": "Palm Beach",
+      "postcode": 2108,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 94.7,
+      "current_median": 5300000.0,
+      "yoy_2024": 14.79,
+      "yoy_2023": -20.28,
+      "acceleration_pp": 35.08
+    },
+    {
+      "rank": 3,
+      "suburb": "Point Piper",
+      "postcode": 2027,
+      "region": "Inner City / East",
+      "growth_score": 93.7,
+      "current_median": 7900000.0,
+      "yoy_2024": 31.67,
+      "yoy_2023": -0.83,
+      "acceleration_pp": 32.49
+    },
+    {
+      "rank": 4,
+      "suburb": "Paddington",
+      "postcode": 2021,
+      "region": "Inner City / East",
+      "growth_score": 92.9,
+      "current_median": 2850000.0,
+      "yoy_2024": 7.99,
+      "yoy_2023": -3.21,
+      "acceleration_pp": 11.2
+    },
+    {
+      "rank": 5,
+      "suburb": "North Willoughby",
+      "postcode": 2068,
+      "region": "Inner West",
+      "growth_score": 90.7,
+      "current_median": 3160000.0,
+      "yoy_2024": 10.18,
+      "yoy_2023": 2.56,
+      "acceleration_pp": 7.61
+    },
+    {
+      "rank": 6,
+      "suburb": "Cromer",
+      "postcode": 2099,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 89.4,
+      "current_median": 2195000.0,
+      "yoy_2024": 10.26,
+      "yoy_2023": -1.76,
+      "acceleration_pp": 12.02
+    },
+    {
+      "rank": 7,
+      "suburb": "North Manly",
+      "postcode": 2100,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 89.1,
+      "current_median": 2750000.0,
+      "yoy_2024": 18.06,
+      "yoy_2023": -13.93,
+      "acceleration_pp": 32.0
+    },
+    {
+      "rank": 8,
+      "suburb": "Concord",
+      "postcode": 2137,
+      "region": "Hills District / Hornsby",
+      "growth_score": 88.0,
+      "current_median": 2505000.0,
+      "yoy_2024": 2.63,
+      "yoy_2023": 2.56,
+      "acceleration_pp": 0.07
+    },
+    {
+      "rank": 9,
+      "suburb": "Balmain",
+      "postcode": 2041,
+      "region": "Inner West",
+      "growth_score": 87.7,
+      "current_median": 2275000.0,
+      "yoy_2024": 3.55,
+      "yoy_2023": 9.13,
+      "acceleration_pp": -5.57
+    },
+    {
+      "rank": 10,
+      "suburb": "Pymble",
+      "postcode": 2073,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 87.7,
+      "current_median": 2880000.0,
+      "yoy_2024": 6.67,
+      "yoy_2023": 8.02,
+      "acceleration_pp": -1.36
+    },
+    {
+      "rank": 11,
+      "suburb": "Fairlight",
+      "postcode": 2094,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 86.9,
+      "current_median": 2425000.0,
+      "yoy_2024": 16.46,
+      "yoy_2023": -5.95,
+      "acceleration_pp": 22.41
+    },
+    {
+      "rank": 12,
+      "suburb": "Rozelle",
+      "postcode": 2039,
+      "region": "Inner West",
+      "growth_score": 86.5,
+      "current_median": 1972000.0,
+      "yoy_2024": 6.27,
+      "yoy_2023": 0.55,
+      "acceleration_pp": 5.72
+    },
+    {
+      "rank": 13,
+      "suburb": "Forestville",
+      "postcode": 2087,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 86.2,
+      "current_median": 2279500.0,
+      "yoy_2024": 7.77,
+      "yoy_2023": -5.07,
+      "acceleration_pp": 12.84
+    },
+    {
+      "rank": 14,
+      "suburb": "Russell Lea",
+      "postcode": 2046,
+      "region": "Inner West",
+      "growth_score": 85.7,
+      "current_median": 2500000.0,
+      "yoy_2024": 5.31,
+      "yoy_2023": -3.26,
+      "acceleration_pp": 8.56
+    },
+    {
+      "rank": 15,
+      "suburb": "Pennant Hills",
+      "postcode": 2120,
+      "region": "Hills District / Hornsby",
+      "growth_score": 85.2,
+      "current_median": 1860000.0,
+      "yoy_2024": 9.88,
+      "yoy_2023": -0.31,
+      "acceleration_pp": 10.18
+    },
+    {
+      "rank": 16,
+      "suburb": "Willoughby East",
+      "postcode": 2068,
+      "region": "Inner West",
+      "growth_score": 85.2,
+      "current_median": 3750000.0,
+      "yoy_2024": 2.74,
+      "yoy_2023": 2.96,
+      "acceleration_pp": -0.22
+    },
+    {
+      "rank": 17,
+      "suburb": "Annandale",
+      "postcode": 2038,
+      "region": "Inner West",
+      "growth_score": 85.1,
+      "current_median": 1960000.0,
+      "yoy_2024": 8.57,
+      "yoy_2023": -3.85,
+      "acceleration_pp": 12.42
+    },
+    {
+      "rank": 18,
+      "suburb": "Northbridge",
+      "postcode": 2063,
+      "region": "Inner West",
+      "growth_score": 85.0,
+      "current_median": 4708000.0,
+      "yoy_2024": 11.52,
+      "yoy_2023": 0.88,
+      "acceleration_pp": 10.65
+    },
+    {
+      "rank": 19,
+      "suburb": "Appin",
+      "postcode": 2560,
+      "region": "Macarthur / Camden",
+      "growth_score": 85.0,
+      "current_median": 1180000.0,
+      "yoy_2024": 16.44,
+      "yoy_2023": 7.86,
+      "acceleration_pp": 8.58
+    },
+    {
+      "rank": 20,
+      "suburb": "Hunters Hill",
+      "postcode": 2110,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 84.3,
+      "current_median": 3723500.0,
+      "yoy_2024": 6.93,
+      "yoy_2023": -3.62,
+      "acceleration_pp": 10.55
+    },
+    {
+      "rank": 21,
+      "suburb": "Tempe",
+      "postcode": 2044,
+      "region": "Inner West",
+      "growth_score": 83.9,
+      "current_median": 1671000.0,
+      "yoy_2024": 8.23,
+      "yoy_2023": -0.89,
+      "acceleration_pp": 9.12
+    },
+    {
+      "rank": 22,
+      "suburb": "East Killara",
+      "postcode": 2071,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 83.9,
+      "current_median": 3400000.0,
+      "yoy_2024": 4.94,
+      "yoy_2023": 0.0,
+      "acceleration_pp": 4.94
+    },
+    {
+      "rank": 23,
+      "suburb": "Balgowlah Heights",
+      "postcode": 2093,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 83.6,
+      "current_median": 4000000.0,
+      "yoy_2024": 0.44,
+      "yoy_2023": 0.19,
+      "acceleration_pp": 0.25
+    },
+    {
+      "rank": 24,
+      "suburb": "Frenchs Forest",
+      "postcode": 2086,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 83.4,
+      "current_median": 2282000.0,
+      "yoy_2024": 6.38,
+      "yoy_2023": 0.71,
+      "acceleration_pp": 5.67
+    },
+    {
+      "rank": 25,
+      "suburb": "East Lindfield",
+      "postcode": 2070,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 83.3,
+      "current_median": 4220000.0,
+      "yoy_2024": 13.31,
+      "yoy_2023": -5.87,
+      "acceleration_pp": 19.18
+    },
+    {
+      "rank": 26,
+      "suburb": "Westleigh",
+      "postcode": 2120,
+      "region": "Hills District / Hornsby",
+      "growth_score": 83.3,
+      "current_median": 1970000.0,
+      "yoy_2024": 6.27,
+      "yoy_2023": 0.82,
+      "acceleration_pp": 5.44
+    },
+    {
+      "rank": 27,
+      "suburb": "South Coogee",
+      "postcode": 2034,
+      "region": "Inner City / East",
+      "growth_score": 83.2,
+      "current_median": 3850000.0,
+      "yoy_2024": 10.95,
+      "yoy_2023": 0.0,
+      "acceleration_pp": 10.95
+    },
+    {
+      "rank": 28,
+      "suburb": "Denistone",
+      "postcode": 2114,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 82.8,
+      "current_median": 2300000.0,
+      "yoy_2024": 8.52,
+      "yoy_2023": -2.49,
+      "acceleration_pp": 11.01
+    },
+    {
+      "rank": 29,
+      "suburb": "Beecroft",
+      "postcode": 2119,
+      "region": "Lower North Shore / Northern Beaches",
+      "growth_score": 82.6,
+      "current_median": 2280000.0,
+      "yoy_2024": 3.98,
+      "yoy_2023": 7.84,
+      "acceleration_pp": -3.87
+    },
+    {
+      "rank": 30,
+      "suburb": "Glendenning",
+      "postcode": 2761,
+      "region": "Penrith / Blue Mountains",
+      "growth_score": 82.4,
+      "current_median": 955000.0,
+      "yoy_2024": 6.82,
+      "yoy_2023": 8.57,
+      "acceleration_pp": -1.76
+    }
+  ],
+  "region_summary": [
+    {
+      "region": "Parramatta / Cumberland",
+      "suburb_count": 49,
+      "median_growth_score": 72.4,
+      "avg_yoy_2024_pct": 7.1
+    },
+    {
+      "region": "Western Sydney",
+      "suburb_count": 48,
+      "median_growth_score": 72.2,
+      "avg_yoy_2024_pct": 8.1
+    },
+    {
+      "region": "Lower North Shore / Northern Beaches",
+      "suburb_count": 93,
+      "median_growth_score": 70.6,
+      "avg_yoy_2024_pct": 5.3
+    },
+    {
+      "region": "Hills District / Hornsby",
+      "suburb_count": 80,
+      "median_growth_score": 69.8,
+      "avg_yoy_2024_pct": 3.8
+    },
+    {
+      "region": "Penrith / Blue Mountains",
+      "suburb_count": 92,
+      "median_growth_score": 68.8,
+      "avg_yoy_2024_pct": 6.1
+    },
+    {
+      "region": "Macarthur / Camden",
+      "suburb_count": 70,
+      "median_growth_score": 67.9,
+      "avg_yoy_2024_pct": 4.5
+    },
+    {
+      "region": "Inner West",
+      "suburb_count": 61,
+      "median_growth_score": 65.0,
+      "avg_yoy_2024_pct": 3.3
+    },
+    {
+      "region": "South / St George",
+      "suburb_count": 61,
+      "median_growth_score": 63.4,
+      "avg_yoy_2024_pct": 3.8
+    },
+    {
+      "region": "Inner City / East",
+      "suburb_count": 51,
+      "median_growth_score": 59.3,
+      "avg_yoy_2024_pct": 1.1
+    }
+  ]
+}
