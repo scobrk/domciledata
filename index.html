@@ -276,17 +276,18 @@ function icsDT(day,clock,isEnd,startClock){
     let eMin=raw(clock)+((h<8)?1440:0);if(eMin<=sMin)eMin+=1440;
     addDay=Math.floor(eMin/1440);h=Math.floor((eMin%1440)/60);mi=eMin%60;
   }
-  const D=new Date(Date.UTC(y,mo-1,d+addDay,h-2,mi,0));const p=n=>String(n).padStart(2,"0");
-  return `${D.getUTCFullYear()}${p(D.getUTCMonth()+1)}${p(D.getUTCDate())}T${p(D.getUTCHours())}${p(D.getUTCMinutes())}00Z`;
+  const D=new Date(Date.UTC(y,mo-1,d+addDay,h,mi,0));const p=n=>String(n).padStart(2,"0");
+  return `${D.getUTCFullYear()}${p(D.getUTCMonth()+1)}${p(D.getUTCDate())}T${p(D.getUTCHours())}${p(D.getUTCMinutes())}00`;
 }
+const ICS_VTZ="BEGIN:VTIMEZONE\r\nTZID:Europe/Brussels\r\nBEGIN:DAYLIGHT\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nTZNAME:CEST\r\nDTSTART:19700329T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nTZNAME:CET\r\nDTSTART:19701025T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\n";
 function exportICS(){
   const chosen=SETS.filter(s=>selected.has(s.id)).sort((a,b)=>DAYS.findIndex(d=>d.id===a.day)-DAYS.findIndex(d=>d.id===b.day)||a.sMin-b.sMin);
   if(!chosen.length){alert("Your plan is empty — tap some sets in the line-up first.");return;}
   const esc1=t=>String(t).replace(/([,;\\])/g,"\\$1");
-  let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//tml-w2-2026//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:My Tomorrowland W2\r\n";
+  let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//tml-w2-2026//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:My Tomorrowland W2\r\n"+ICS_VTZ;
   chosen.forEach(s=>{
     ics+="BEGIN:VEVENT\r\nUID:"+s.id.replace(/[^a-zA-Z0-9]/g,"").toLowerCase()+"@tml26w2\r\nDTSTAMP:20260618T000000Z\r\n";
-    ics+="DTSTART:"+icsDT(s.day,s.start,false)+"\r\nDTEND:"+icsDT(s.day,s.end,true,s.start)+"\r\n";
+    ics+="DTSTART;TZID=Europe/Brussels:"+icsDT(s.day,s.start,false)+"\r\nDTEND;TZID=Europe/Brussels:"+icsDT(s.day,s.end,true,s.start)+"\r\n";
     ics+="SUMMARY:"+esc1(s.artist)+" — "+esc1(lbl(s.stage))+"\r\n";
     ics+="LOCATION:"+esc1(lbl(s.stage))+"\\, De Schorre\\, Boom\r\nEND:VEVENT\r\n";
   });
