@@ -127,7 +127,10 @@
   <section class="plan" id="view-plan">
     <div class="plan-head">
       <div><div class="plan-title">Your weekend</div><div class="plan-stats" id="planStats"></div></div>
-      <button class="clearall" id="clearAll" style="display:none">Clear all</button>
+      <div style="display:flex;gap:10px;align-items:center;flex-shrink:0">
+        <button class="ghost-btn" id="exportICS" style="display:none;height:34px;padding:0 12px;color:var(--gold);border-color:var(--gold-dim)">↓ .ics</button>
+        <button class="clearall" id="clearAll" style="display:none">Clear all</button>
+      </div>
     </div>
     <div id="planBody"></div>
   </section>
@@ -227,10 +230,10 @@ function renderLineup(){
 
 function computeClashes(items){const c=new Set();for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(a.sMin<b.eMin&&b.sMin<a.eMin){c.add(a.id);c.add(b.id);}}return c;}
 function renderPlan(){
-  const body=document.getElementById("planBody"),stats=document.getElementById("planStats"),clearBtn=document.getElementById("clearAll");
+  const body=document.getElementById("planBody"),stats=document.getElementById("planStats"),clearBtn=document.getElementById("clearAll"),exportBtn=document.getElementById("exportICS");
   const chosen=SETS.filter(s=>selected.has(s.id));
-  if(!chosen.length){body.innerHTML=`<div class="empty-plan"><div class="ico">✦</div><h3>No sets picked yet</h3><p>Tap artists in the line-up to build your weekend. Your picks show here as a timeline, with clashes flagged.</p></div>`;stats.textContent="";clearBtn.style.display="none";return;}
-  clearBtn.style.display="block";
+  if(!chosen.length){body.innerHTML=`<div class="empty-plan"><div class="ico">✦</div><h3>No sets picked yet</h3><p>Tap artists in the line-up to build your weekend. Your picks show here as a timeline, with clashes flagged.</p></div>`;stats.textContent="";clearBtn.style.display="none";exportBtn.style.display="none";return;}
+  clearBtn.style.display="block";exportBtn.style.display="inline-flex";
   let totalClash=0,html="";
   DAYS.forEach(d=>{
     const items=chosen.filter(s=>s.day===d.id).sort((a,b)=>a.sMin-b.sMin);
@@ -262,6 +265,37 @@ document.getElementById("planBody").addEventListener("click",e=>{const r=e.targe
 document.getElementById("search").addEventListener("input",e=>{query=e.target.value;renderLineup();});
 document.getElementById("collapseBtn").addEventListener("click",()=>{allCollapsed=!allCollapsed;collapsed=allCollapsed?new Set(STAGES):new Set();document.getElementById("collapseBtn").textContent=allCollapsed?"Expand all":"Collapse all";renderLineup();});
 document.getElementById("clearAll").addEventListener("click",()=>{if(confirm("Remove all "+selected.size+" picks from your plan?")){selected.clear();savePlan();updateCounts();renderPlan();}});
+
+function icsDT(day,clock,isEnd,startClock){
+  const B={fri:[2026,7,24],sat:[2026,7,25],sun:[2026,7,26]};
+  let [y,mo,d]=B[day];let [h,mi]=clock.split(":").map(Number);
+  const raw=t=>{const[a,b]=t.split(":").map(Number);return a*60+b;};
+  let addDay=(h<8)?1:0;
+  if(isEnd){
+    const sMin=raw(startClock)+((parseInt(startClock,10)<8)?1440:0);
+    let eMin=raw(clock)+((h<8)?1440:0);if(eMin<=sMin)eMin+=1440;
+    addDay=Math.floor(eMin/1440);h=Math.floor((eMin%1440)/60);mi=eMin%60;
+  }
+  const D=new Date(Date.UTC(y,mo-1,d+addDay,h-2,mi,0));const p=n=>String(n).padStart(2,"0");
+  return `${D.getUTCFullYear()}${p(D.getUTCMonth()+1)}${p(D.getUTCDate())}T${p(D.getUTCHours())}${p(D.getUTCMinutes())}00Z`;
+}
+function exportICS(){
+  const chosen=SETS.filter(s=>selected.has(s.id)).sort((a,b)=>DAYS.findIndex(d=>d.id===a.day)-DAYS.findIndex(d=>d.id===b.day)||a.sMin-b.sMin);
+  if(!chosen.length){alert("Your plan is empty — tap some sets in the line-up first.");return;}
+  const esc1=t=>String(t).replace(/([,;\\])/g,"\\$1");
+  let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//tml-w2-2026//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:My Tomorrowland W2\r\n";
+  chosen.forEach(s=>{
+    ics+="BEGIN:VEVENT\r\nUID:"+s.id.replace(/[^a-zA-Z0-9]/g,"").toLowerCase()+"@tml26w2\r\nDTSTAMP:20260618T000000Z\r\n";
+    ics+="DTSTART:"+icsDT(s.day,s.start,false)+"\r\nDTEND:"+icsDT(s.day,s.end,true,s.start)+"\r\n";
+    ics+="SUMMARY:"+esc1(s.artist)+" — "+esc1(lbl(s.stage))+"\r\n";
+    ics+="LOCATION:"+esc1(lbl(s.stage))+"\\, De Schorre\\, Boom\r\nEND:VEVENT\r\n";
+  });
+  ics+="END:VCALENDAR\r\n";
+  const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  const a=document.createElement("a");a.href=url;a.download="my-tomorrowland-w2.ics";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+document.getElementById("exportICS").addEventListener("click",exportICS);
 
 const vLineup=document.getElementById("view-lineup"),vPlan=document.getElementById("view-plan");
 const tL=document.getElementById("tab-lineup"),tP=document.getElementById("tab-plan");
