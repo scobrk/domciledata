@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Tomorrowland Weekend 2 — Set Planner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap');
+  :root{
+    --bg:#0C0917;--bg2:#120D20;--surface:#171124;--surface2:#211934;
+    --line:#2A2140;--line-soft:#1F182F;--gold:#F2C45A;--gold-soft:#C9A24A;--gold-dim:#6b5a2e;
+    --violet:#B388FF;--text:#F3ECDD;--muted:#9286AE;--muted2:#6E6488;--clash:#FF7A6B;
+    --display:'Cormorant Garamond','Iowan Old Style',Georgia,serif;
+    --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:radial-gradient(1200px 600px at 50% -10%, #1b1330 0%, rgba(27,19,48,0) 60%),var(--bg);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.4;}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg, rgba(18,13,32,0.6), rgba(12,9,23,0.95));border-left:1px solid var(--line-soft);border-right:1px solid var(--line-soft);padding-bottom:48px;}
+  .header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(14,10,26,0.97), rgba(14,10,26,0.86));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:16px 18px 0;}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;}
+  .title{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margin:3px 0 2px;letter-spacing:.01em;background:linear-gradient(180deg,#fff6e2,#e9c878 70%,#c79f44);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .subtitle{color:var(--muted);font-size:12.5px;margin-bottom:14px;}
+  .tabs{display:flex;gap:6px;}
+  .tab{appearance:none;border:none;cursor:pointer;background:transparent;color:var(--muted);font-family:var(--body);font-size:13.5px;font-weight:600;padding:10px 4px;position:relative;letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-right:18px;}
+  .tab[aria-selected="true"]{color:var(--text);}
+  .tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:2px;}
+  .pill-count{font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:rgba(242,196,90,.16);color:var(--gold);line-height:1;}
+  .toolbar{position:sticky;top:121px;z-index:30;background:linear-gradient(180deg, rgba(12,9,23,0.97), rgba(12,9,23,0.82));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 14px 12px;border-bottom:1px solid var(--line-soft);}
+  .days{display:flex;gap:8px;}
+  .day{flex:1;appearance:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 6px;font-family:var(--body);text-align:center;transition:.18s;}
+  .day:hover{border-color:var(--gold-dim);}
+  .day[aria-pressed="true"]{border-color:var(--gold-soft);background:linear-gradient(180deg, rgba(242,196,90,.14), rgba(242,196,90,.05));color:var(--text);}
+  .day .dow{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;}
+  .day[aria-pressed="false"] .dow{color:var(--muted2);}
+  .day .dnum{display:block;font-family:var(--display);font-size:20px;font-weight:600;line-height:1.05;margin-top:1px;}
+  .day .dpick{display:block;font-size:10.5px;margin-top:2px;color:var(--gold);min-height:13px;}
+  .row-tools{display:flex;gap:8px;margin-top:11px;align-items:center;}
+  .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:0 11px;height:38px;}
+  .search svg{flex:0 0 auto;opacity:.6;}
+  .search input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--body);font-size:14px;}
+  .search input::placeholder{color:var(--muted2);}
+  .ghost-btn{appearance:none;cursor:pointer;white-space:nowrap;background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:11px;height:38px;padding:0 12px;font-family:var(--body);font-size:12.5px;font-weight:600;transition:.18s;}
+  .ghost-btn:hover{border-color:var(--gold-dim);color:var(--text);}
+  .lineup{padding:6px 14px 0;}
+  .stage{margin-top:18px;}
+  .stage-head{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:6px 2px 9px;user-select:none;}
+  .stage-name{font-family:var(--display);font-style:italic;font-weight:600;font-size:21px;color:var(--text);letter-spacing:.01em;}
+  .stage-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+  .stage-meta{font-size:11px;color:var(--muted2);white-space:nowrap;}
+  .stage-meta b{color:var(--gold);font-weight:700;}
+  .chev{transition:transform .2s;opacity:.5;}
+  .stage[data-collapsed="true"] .chev{transform:rotate(-90deg);}
+  .stage[data-collapsed="true"] .sets{display:none;}
+  .set{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line-soft);border-left:3px solid transparent;border-radius:12px;margin-bottom:7px;background:var(--surface);cursor:pointer;transition:.15s;position:relative;}
+  .set:hover{border-color:var(--line);background:var(--surface2);}
+  .set[data-on="true"]{border-color:rgba(242,196,90,.5);border-left-color:var(--gold);background:linear-gradient(90deg, rgba(242,196,90,.12), rgba(242,196,90,.03));}
+  .set-time{flex:0 0 auto;width:96px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+  .set[data-on="true"] .set-time{color:var(--gold-soft);}
+  .set-name{flex:1;font-size:14.5px;font-weight:500;color:var(--text);}
+  .late{display:inline-block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);border:1px solid rgba(179,136,255,.35);border-radius:5px;padding:1px 5px;margin-left:7px;vertical-align:middle;font-weight:600;}
+  .add{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--muted);display:flex;align-items:center;justify-content:center;transition:.15s;}
+  .set[data-on="true"] .add{background:var(--gold);border-color:var(--gold);color:#1a1206;}
+  .set-tba{cursor:default;opacity:.5;}
+  .set-tba .set-name{font-style:italic;color:var(--muted);font-weight:400;}
+  .set-tba:hover{background:var(--surface);border-color:var(--line-soft);}
+  .set-tba .add{display:none;}
+  .empty-search{color:var(--muted2);text-align:center;padding:40px 20px;font-size:14px;}
+  .plan{padding:18px 16px 0;display:none;}
+  .plan-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4px;}
+  .plan-title{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;}
+  .plan-stats{color:var(--muted);font-size:12.5px;margin-top:6px;}
+  .plan-stats .clash-n{color:var(--clash);font-weight:600;}
+  .clearall{appearance:none;cursor:pointer;background:transparent;border:none;color:var(--muted2);font-family:var(--body);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:4px;}
+  .clearall:hover{color:var(--clash);}
+  .plan-day{margin-top:22px;}
+  .plan-day-h{font-family:var(--display);font-style:italic;font-size:18px;color:var(--gold);display:flex;align-items:baseline;gap:10px;margin-bottom:12px;}
+  .plan-day-h .pdnum{color:var(--text);font-style:normal;font-weight:600;}
+  .plan-day-h .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(242,196,90,.35),transparent);}
+  .timeline{position:relative;padding-left:20px;}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg, var(--gold-soft), rgba(201,162,74,.15));border-radius:2px;}
+  .pset{position:relative;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:11px 12px;margin-bottom:9px;}
+  .pset::before{content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(242,196,90,.18);}
+  .pset[data-clash="true"]{border-color:rgba(255,122,107,.4);}
+  .pset[data-clash="true"]::before{background:var(--clash);box-shadow:0 0 0 3px rgba(255,122,107,.18);}
+  .pset-time{flex:0 0 auto;width:96px;font-size:12.5px;color:var(--gold-soft);font-variant-numeric:tabular-nums;}
+  .pset-main{flex:1;min-width:0;}
+  .pset-name{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pset-stage{font-size:11.5px;color:var(--muted);margin-top:1px;}
+  .clash-tag{color:var(--clash);font-weight:600;}
+  .remove{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;}
+  .remove:hover{border-color:var(--clash);color:var(--clash);}
+  .empty-plan{text-align:center;padding:54px 26px 30px;color:var(--muted);}
+  .empty-plan .ico{font-family:var(--display);font-size:46px;color:var(--gold-dim);line-height:1;}
+  .empty-plan h3{font-family:var(--display);font-weight:600;font-size:22px;margin:14px 0 6px;color:var(--text);}
+  .empty-plan p{font-size:13.5px;margin:0;color:var(--muted);}
+  .foot{text-align:center;color:var(--muted2);font-size:11px;padding:28px 20px 10px;line-height:1.6;}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px;}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+  @media (max-width:380px){.set-time,.pset-time{width:84px;font-size:11.5px;}.title{font-size:26px;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="eyebrow">De Schorre · Boom</div>
+    <h1 class="title">Tomorrowland</h1>
+    <div class="subtitle">Weekend 2 · 24–26 July 2026 · set planner</div>
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tab-lineup" role="tab" aria-selected="true">Line-up</button>
+      <button class="tab" id="tab-plan" role="tab" aria-selected="false">My plan <span class="pill-count" id="planCount">0</span></button>
+    </div>
+  </header>
+  <section id="view-lineup">
+    <div class="toolbar">
+      <div class="days" id="days"></div>
+      <div class="row-tools">
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search" type="search" placeholder="Search artists…" autocomplete="off" />
+        </label>
+        <button class="ghost-btn" id="collapseBtn">Collapse all</button>
+      </div>
+    </div>
+    <div class="lineup" id="lineup"></div>
+  </section>
+  <section class="plan" id="view-plan">
+    <div class="plan-head">
+      <div><div class="plan-title">Your weekend</div><div class="plan-stats" id="planStats"></div></div>
+      <button class="clearall" id="clearAll" style="display:none">Clear all</button>
+    </div>
+    <div id="planBody"></div>
+  </section>
+  <div class="foot">Times are local (CEST). Sets after midnight are marked <span style="color:var(--violet)">late</span> and belong to that festival night. Opening slots show as <i>Discovery</i>. Always check the official Tomorrowland app on the day for changes.<br><br><span style="color:var(--gold-soft)">Downloads:</span> <a style="color:var(--gold)" href="tomorrowland-2026-weekend2-timetable.md">Full set times (.md)</a> · <a style="color:var(--gold)" href="tomorrowland-2026-weekend2-grid.md">Festival grid (.md)</a> · <a style="color:var(--gold)" href="tomorrowland-2026-weekend2.ics">Calendar (.ics)</a></div>
+</div>
+<script>
+const STAGES=["MAINSTAGE","FREEDOM BY BUD","THE ROSE GARDEN","ELIXIR","CAGE","THE RAVE CAVE","PLANAXIS","MELODIA BY CORONA","CELESTIA BY KUCOIN","ATMOSPHERE","CORE","CRYSTAL GARDEN","THE GREAT LIBRARY","MOOSE BAR","HOUSE OF FORTUNE BY JBL"];
+const STAGE_LABEL={"MAINSTAGE":"Mainstage","FREEDOM BY BUD":"Freedom by Bud","THE ROSE GARDEN":"The Rose Garden","ELIXIR":"Elixir","CAGE":"Cage","THE RAVE CAVE":"The Rave Cave","PLANAXIS":"Planaxis","MELODIA BY CORONA":"Melodia by Corona","CELESTIA BY KUCOIN":"Celestia by KuCoin","ATMOSPHERE":"Atmosphere","CORE":"Core","CRYSTAL GARDEN":"Crystal Garden","THE GREAT LIBRARY":"The Great Library","MOOSE BAR":"Moose Bar","HOUSE OF FORTUNE BY JBL":"House of Fortune by JBL"};
+const DAYS=[{id:"fri",dow:"Fri",num:"24",label:"Friday 24 Jul"},{id:"sat",dow:"Sat",num:"25",label:"Saturday 25 Jul"},{id:"sun",dow:"Sun",num:"26",label:"Sunday 26 Jul"}];
+const TBA="More to be announced";
+const SETS=[
+// ---- FRIDAY ----
+["fri","MAINSTAGE","12:00","14:00","DISCOVERY"],["fri","MAINSTAGE","14:00","15:30",TBA],["fri","MAINSTAGE","15:30","16:30","Ely Oaks"],["fri","MAINSTAGE","16:30","17:30","Yves V"],["fri","MAINSTAGE","17:35","18:35","Miss Monique"],["fri","MAINSTAGE","18:40","19:40","Indira Paganotto"],["fri","MAINSTAGE","19:40","20:40","Nicky Romero"],["fri","MAINSTAGE","20:40","21:40","Kölsch"],["fri","MAINSTAGE","21:45","22:45","ALOK"],["fri","MAINSTAGE","22:50","23:50","Steve Angello"],["fri","MAINSTAGE","23:50","00:50","Hardwell"],
+["fri","FREEDOM BY BUD","12:00","13:30","Esin Boz"],["fri","FREEDOM BY BUD","13:30","15:00","JOA"],["fri","FREEDOM BY BUD","15:00","16:00","Aaron Hibell"],["fri","FREEDOM BY BUD","16:00","17:30","Amber Broos, Juliet Fox"],["fri","FREEDOM BY BUD","17:30","19:00","Enrico Sangiuliano"],["fri","FREEDOM BY BUD","19:00","20:00","John Newman"],["fri","FREEDOM BY BUD","20:00","20:30","Bebe Rexha"],["fri","FREEDOM BY BUD","20:30","21:30","James Hype"],["fri","FREEDOM BY BUD","21:30","23:00","Fisher"],["fri","FREEDOM BY BUD","23:00","00:30","Alesso"],
+["fri","THE ROSE GARDEN","12:00","13:30","Shawiya Tribe"],["fri","THE ROSE GARDEN","13:30","15:00","LICIA"],["fri","THE ROSE GARDEN","15:00","16:00","Lucky Luke"],["fri","THE ROSE GARDEN","16:00","17:00","Goddard"],["fri","THE ROSE GARDEN","17:00","18:00","Ghengar"],["fri","THE ROSE GARDEN","18:00","19:00","ALLEYCVT"],["fri","THE ROSE GARDEN","19:00","20:00","Basstripper"],["fri","THE ROSE GARDEN","20:00","21:00","Jessica Audiffred"],["fri","THE ROSE GARDEN","21:00","22:00","Riot Ten"],["fri","THE ROSE GARDEN","22:00","23:00","BOU + B LIVE 247"],["fri","THE ROSE GARDEN","23:00","00:00","Borgore"],["fri","THE ROSE GARDEN","00:00","01:00","Sullivan King"],
+["fri","ELIXIR","13:00","14:30","Rosh"],["fri","ELIXIR","14:30","16:00","Brooke Bailey, Taliyah Ayana"],["fri","ELIXIR","16:00","17:00","VALENTINO IGNOTO"],["fri","ELIXIR","17:00","18:00","Iris Rooth"],["fri","ELIXIR","18:00","19:00","MIRO"],["fri","ELIXIR","19:00","20:00","Nems"],["fri","ELIXIR","20:00","21:00","$hirak"],["fri","ELIXIR","21:00","22:00","FLASH"],["fri","ELIXIR","22:00","23:00","Dany Neville"],["fri","ELIXIR","23:00","00:00","IRWAN"],["fri","ELIXIR","00:00","01:00","CHAM, UNEAK"],["fri","ELIXIR","00:00","01:00","Hide N Seek"],
+["fri","CAGE","12:00","13:00","Bazzy"],["fri","CAGE","13:00","14:00","Toxic Twins"],["fri","CAGE","14:00","15:00","Todiefor"],["fri","CAGE","15:00","16:00","IMHAPPY"],["fri","CAGE","16:00","17:00","NATTE VISSTICK"],["fri","CAGE","17:00","18:00","DJ Furax"],["fri","CAGE","18:00","19:00","Partyraiser, Bulletproof"],["fri","CAGE","19:00","20:00","DRS, Sandy Warez"],["fri","CAGE","20:00","21:00","LEKKERFACES"],["fri","CAGE","21:00","22:00","Yoshiko"],["fri","CAGE","22:00","23:00","TERRORCLOWN"],
+["fri","THE RAVE CAVE","13:00","14:30","Sanne Dammers"],["fri","THE RAVE CAVE","14:30","16:00","Leesa"],["fri","THE RAVE CAVE","16:00","17:30","VIKTÖR & MZDZ"],["fri","THE RAVE CAVE","17:30","18:30","Lou8"],["fri","THE RAVE CAVE","18:30","19:30","Jared"],["fri","THE RAVE CAVE","19:30","20:30","Xijaro & Pitch"],["fri","THE RAVE CAVE","20:30","22:00","Mr. Joy"],["fri","THE RAVE CAVE","22:00","23:00","Mairee"],["fri","THE RAVE CAVE","23:00","00:00","BISOUX, Jef Nice"],
+["fri","PLANAXIS","12:00","13:00","Locus"],["fri","PLANAXIS","13:00","14:00","Domi Re"],["fri","PLANAXIS","14:00","15:00","Beat Controllers"],["fri","PLANAXIS","15:00","16:00","Vitor Falabella"],["fri","PLANAXIS","16:00","17:00","Firaga"],["fri","PLANAXIS","17:00","18:00","Somnia."],["fri","PLANAXIS","18:00","19:00","Phaxe"],["fri","PLANAXIS","19:00","20:00","Blazy"],["fri","PLANAXIS","20:00","21:00","Blastoyz"],["fri","PLANAXIS","21:00","22:00","Vegas"],["fri","PLANAXIS","22:00","23:00","Avalon"],["fri","PLANAXIS","23:00","00:00","Electric Universe"],
+["fri","MELODIA BY CORONA","12:00","14:00","SPIES"],["fri","MELODIA BY CORONA","14:00","15:30","JOULIE"],["fri","MELODIA BY CORONA","15:30","17:00","L-Fêtes"],["fri","MELODIA BY CORONA","17:00","19:15","Planet Groove DJ's"],["fri","MELODIA BY CORONA","19:15","20:00","Eko Roosevelt Live"],["fri","MELODIA BY CORONA","20:00","22:00","John Noseda"],["fri","MELODIA BY CORONA","22:00","00:00","Jeroen Delodder"],
+["fri","CELESTIA BY KUCOIN","12:00","13:30","Gissa"],["fri","CELESTIA BY KUCOIN","13:30","15:00","Saar Kuus"],["fri","CELESTIA BY KUCOIN","15:00","16:30","AAT"],["fri","CELESTIA BY KUCOIN","16:30","18:30","Belters Only"],["fri","CELESTIA BY KUCOIN","18:30","20:00","Ruze, Ranger Trucco"],["fri","CELESTIA BY KUCOIN","20:00","23:00","Mr. Belt & Wezol"],
+["fri","ATMOSPHERE","12:00","14:00","Skeletor Yogi"],["fri","ATMOSPHERE","14:00","15:30","BOY&GIRL"],["fri","ATMOSPHERE","15:30","17:00","Mha Iri"],["fri","ATMOSPHERE","17:00","18:30","Callush"],["fri","ATMOSPHERE","18:30","19:30","Hannah Laing"],["fri","ATMOSPHERE","19:30","20:30","Byorn"],["fri","ATMOSPHERE","20:30","21:30","DYEN, Maddix"],["fri","ATMOSPHERE","21:30","23:00","Azyr"],["fri","ATMOSPHERE","23:00","00:00","Onlynumbers"],["fri","ATMOSPHERE","00:00","00:55","Holy Priest"],
+["fri","CORE","12:00","15:00","Fais Le Beau, Sixsixsixties"],["fri","CORE","15:00","17:00","Kamma"],["fri","CORE","17:00","19:00","Bibi Seck, Faisal"],["fri","CORE","19:00","20:30","Ogazon"],["fri","CORE","20:30","22:00","Bullet Tooth"],["fri","CORE","22:00","23:45","Mall Grab"],["fri","CORE","23:45","00:50","Oscar and the Wolf"],
+["fri","CRYSTAL GARDEN","12:00","13:30","Deco"],["fri","CRYSTAL GARDEN","13:30","15:30","Capoon"],["fri","CRYSTAL GARDEN","15:30","17:00","Malive"],["fri","CRYSTAL GARDEN","17:00","18:30","Joezi"],["fri","CRYSTAL GARDEN","18:30","20:00","Kitty Amor, Curol"],["fri","CRYSTAL GARDEN","20:00","21:30","Shimza"],["fri","CRYSTAL GARDEN","21:30","23:00","Hugel"],["fri","CRYSTAL GARDEN","23:00","00:30","Mahmut Orhan"],
+["fri","THE GREAT LIBRARY","12:00","13:00","Calumny"],["fri","THE GREAT LIBRARY","13:00","14:00","Meaghan"],["fri","THE GREAT LIBRARY","14:00","15:00","NOME."],["fri","THE GREAT LIBRARY","15:00","16:00","5NAPBACK"],["fri","THE GREAT LIBRARY","16:00","17:00","Merow"],["fri","THE GREAT LIBRARY","17:00","18:00","B Jones"],["fri","THE GREAT LIBRARY","18:00","19:00","Regi"],["fri","THE GREAT LIBRARY","19:00","20:00","MANDY"],["fri","THE GREAT LIBRARY","20:00","21:00","Omdat Het Kan & Average Rob"],["fri","THE GREAT LIBRARY","21:00","22:00","HALO"],["fri","THE GREAT LIBRARY","22:00","23:00","Kaskade"],["fri","THE GREAT LIBRARY","23:00","00:00","Alan Walker"],["fri","THE GREAT LIBRARY","00:00","00:55","Illenium"],
+["fri","MOOSE BAR","12:00","16:00","Prosit"],["fri","MOOSE BAR","16:00","19:00","Jo Cox"],["fri","MOOSE BAR","19:00","20:00","Otto Wunderbar"],["fri","MOOSE BAR","20:00","00:00","The Bobmeister"],
+["fri","HOUSE OF FORTUNE BY JBL","13:00","14:00","Reygel"],["fri","HOUSE OF FORTUNE BY JBL","14:00","15:00","Alan Alvarez"],["fri","HOUSE OF FORTUNE BY JBL","15:00","16:00","Martin Trevy"],["fri","HOUSE OF FORTUNE BY JBL","16:00","17:00","Vinne"],["fri","HOUSE OF FORTUNE BY JBL","17:00","18:00","Ely Oaks"],["fri","HOUSE OF FORTUNE BY JBL","18:00","19:00","ELFIGO"],["fri","HOUSE OF FORTUNE BY JBL","19:00","20:00","Telykast"],["fri","HOUSE OF FORTUNE BY JBL","20:00","21:00","Didi Han"],["fri","HOUSE OF FORTUNE BY JBL","21:00","22:00","Meguru"],
+// ---- SATURDAY ----
+["sat","MAINSTAGE","12:00","14:00","DISCOVERY"],["sat","MAINSTAGE","14:00","15:00","Angemi"],["sat","MAINSTAGE","15:00","16:15","Mike Williams"],["sat","MAINSTAGE","16:15","17:15","D.O.D"],["sat","MAINSTAGE","17:20","18:20","MATTN"],["sat","MAINSTAGE","18:20","19:20","MORTEN"],["sat","MAINSTAGE","19:20","20:20","Agents Of Time"],["sat","MAINSTAGE","20:25","21:25","Sub Zero Project"],["sat","MAINSTAGE","21:25","22:25","Armin van Buuren"],["sat","MAINSTAGE","22:30","23:45","Dimitri Vegas & Like Mike"],["sat","MAINSTAGE","23:45","00:45","Calvin Harris"],
+["sat","FREEDOM BY BUD","12:00","13:30","Romy Janssen"],["sat","FREEDOM BY BUD","13:30","15:00","Calao"],["sat","FREEDOM BY BUD","15:00","16:00","Philou"],["sat","FREEDOM BY BUD","16:00","17:00","Mosimann, ELFIGO"],["sat","FREEDOM BY BUD","17:00","18:00","Andromedik"],["sat","FREEDOM BY BUD","18:00","19:00","Symphony Of Unity"],["sat","FREEDOM BY BUD","19:00","20:00","Massano"],["sat","FREEDOM BY BUD","20:00","21:00","Argy"],["sat","FREEDOM BY BUD","21:00","22:00","Symphony Of Unity"],["sat","FREEDOM BY BUD","22:00","23:00","Sebastian Ingrosso"],["sat","FREEDOM BY BUD","23:00","00:30","Timmy Trumpet"],
+["sat","THE ROSE GARDEN","12:00","13:30","Quincy"],["sat","THE ROSE GARDEN","13:30","15:00","Danny Corten"],["sat","THE ROSE GARDEN","15:00","16:30","Maite Dedecker"],["sat","THE ROSE GARDEN","16:30","17:30","Dimitri Cooman"],["sat","THE ROSE GARDEN","17:30","18:30","DJ Ghost"],["sat","THE ROSE GARDEN","18:30","19:30","Franky Kloeck"],["sat","THE ROSE GARDEN","19:30","20:30","Jamie Dill"],["sat","THE ROSE GARDEN","20:30","21:30","Youri Parker"],["sat","THE ROSE GARDEN","21:30","23:00","Bountyhunter"],["sat","THE ROSE GARDEN","23:00","01:00","Cherry Moon Legends (& Friends)"],
+["sat","ELIXIR","13:00","14:00","Knox Kind"],["sat","ELIXIR","14:00","15:00","Ruby XX"],["sat","ELIXIR","15:00","16:00","Butterfly Effect"],["sat","ELIXIR","16:00","17:00","DJ ART"],["sat","ELIXIR","17:00","18:00","Eimco"],["sat","ELIXIR","18:00","19:00","Sandersville"],["sat","ELIXIR","19:00","20:00","Lady S"],["sat","ELIXIR","20:00","21:00","SHOARMA SOUNDSYSTEM"],["sat","ELIXIR","21:00","22:00","Annabel Stop It"],["sat","ELIXIR","22:00","23:00","Nina Black"],["sat","ELIXIR","23:00","00:00","NOA"],
+["sat","CAGE","12:00","13:30","Rune Evens"],["sat","CAGE","13:30","14:45","Macon"],["sat","CAGE","14:45","16:15","X&Trick"],["sat","CAGE","16:15","17:30","IOSIO"],["sat","CAGE","17:30","19:00","MËRO, Daire"],["sat","CAGE","19:00","20:00","Uberjak'd feat Ella Young"],["sat","CAGE","20:00","21:00","Niotech"],["sat","CAGE","21:00","22:00","Mondello"],["sat","CAGE","22:00","23:00","Stanne"],
+["sat","THE RAVE CAVE","13:00","14:30","Charleen Herzig"],["sat","THE RAVE CAVE","14:30","16:00","Simon B"],["sat","THE RAVE CAVE","16:00","17:30","Pat Krimson"],["sat","THE RAVE CAVE","17:30","19:00","Roma"],["sat","THE RAVE CAVE","19:00","20:30","Ben Malone"],["sat","THE RAVE CAVE","20:30","22:00","Jorn Pricez"],["sat","THE RAVE CAVE","22:00","23:00","Flowchief"],["sat","THE RAVE CAVE","23:00","00:00","Netherworld"],
+["sat","PLANAXIS","12:00","13:30","NA:TUS"],["sat","PLANAXIS","13:30","15:00","Tim Bliss"],["sat","PLANAXIS","15:00","16:30","Alicia Hahn"],["sat","PLANAXIS","16:30","18:00","Yet More"],["sat","PLANAXIS","18:00","19:30","Dyzen"],["sat","PLANAXIS","19:30","21:00","Yulia Niko"],["sat","PLANAXIS","21:00","22:30","Colyn, Sainte Vie"],["sat","PLANAXIS","22:30","00:00","Konstantin Sibold, Chris Avantgarde"],
+["sat","MELODIA BY CORONA","12:00","14:00","Mooris"],["sat","MELODIA BY CORONA","14:00","15:30","Emilia De La Paz"],["sat","MELODIA BY CORONA","15:30","17:30","Soulastico, TOHMA"],["sat","MELODIA BY CORONA","17:30","19:00","Larry Masmero"],["sat","MELODIA BY CORONA","19:00","20:30","Geheimzinnig Soundsystem"],["sat","MELODIA BY CORONA","20:30","22:00","Séa"],["sat","MELODIA BY CORONA","22:00","00:00","Sam Girling"],
+["sat","CELESTIA BY KUCOIN","12:00","13:00","Yamo"],["sat","CELESTIA BY KUCOIN","13:00","14:00","Odssey"],["sat","CELESTIA BY KUCOIN","14:00","16:00","LNY TNZ: Jump Never Dies (Take-Over)"],["sat","CELESTIA BY KUCOIN","16:00","17:00","Swanky Tunes"],["sat","CELESTIA BY KUCOIN","17:00","18:00","Bingo Players with Iceman"],["sat","CELESTIA BY KUCOIN","18:00","19:00","Dada Life"],["sat","CELESTIA BY KUCOIN","19:00","20:00","Chocolate Puma"],["sat","CELESTIA BY KUCOIN","20:00","21:00","Gregor Salto"],["sat","CELESTIA BY KUCOIN","21:00","22:00","Sander van Doorn"],["sat","CELESTIA BY KUCOIN","22:00","23:00","Dannic, Dyro"],
+["sat","ATMOSPHERE","12:00","14:00","Kneiz"],["sat","ATMOSPHERE","14:00","16:00","2hot2play"],["sat","ATMOSPHERE","16:00","17:30","Noise Mafia"],["sat","ATMOSPHERE","17:30","19:00","Emilija"],["sat","ATMOSPHERE","19:00","20:30","ALT8"],["sat","ATMOSPHERE","20:30","22:00","Pegassi"],["sat","ATMOSPHERE","22:00","23:30","NOVAH"],["sat","ATMOSPHERE","23:30","00:55","I Hate Models"],
+["sat","CORE","12:00","15:00","DC Noises, Tori.Ann"],["sat","CORE","15:00","16:30","SHEE"],["sat","CORE","16:30","18:30","Dino Lenny, Radioslave"],["sat","CORE","18:30","20:30","DJ BORING"],["sat","CORE","20:30","22:30","Skream, dj Seinfeld"],["sat","CORE","22:30","00:50","The Blessed Madonna, HAAi"],
+["sat","CRYSTAL GARDEN","12:00","13:30","Naomi Cazier"],["sat","CRYSTAL GARDEN","13:30","15:00","GUZ"],["sat","CRYSTAL GARDEN","15:00","16:30","Roddy Lima"],["sat","CRYSTAL GARDEN","16:30","18:00","LP Giobbi"],["sat","CRYSTAL GARDEN","18:00","19:30","Odd Mob, Ayybo"],["sat","CRYSTAL GARDEN","19:30","21:00","Max Styler"],["sat","CRYSTAL GARDEN","21:00","22:30","HI-LO, Layton Giordani"],["sat","CRYSTAL GARDEN","22:30","00:30","John Summit"],
+["sat","THE GREAT LIBRARY","13:00","14:00","Radio Cargo"],["sat","THE GREAT LIBRARY","14:00","15:00","me n ü"],["sat","THE GREAT LIBRARY","15:00","16:00","Mesto"],["sat","THE GREAT LIBRARY","16:00","17:00","ZHU"],["sat","THE GREAT LIBRARY","17:00","18:00","Henri PFR"],["sat","THE GREAT LIBRARY","18:00","19:00","Chris Lorenzo"],["sat","THE GREAT LIBRARY","19:00","20:00","Wilkinson"],["sat","THE GREAT LIBRARY","20:00","21:30","Sonny Fodera"],["sat","THE GREAT LIBRARY","21:30","22:45","Lost Frequencies, Chris Lorenzo"],["sat","THE GREAT LIBRARY","22:45","00:00","Gorgon City"],["sat","THE GREAT LIBRARY","00:00","00:55","Netsky"],
+["sat","MOOSE BAR","12:00","15:00","Mobius One"],["sat","MOOSE BAR","15:00","19:00","MR. E."],["sat","MOOSE BAR","19:00","20:00","De Romeo's"],["sat","MOOSE BAR","20:00","00:00","Kurt Verheyen"],
+["sat","HOUSE OF FORTUNE BY JBL","13:00","14:00","Triciaa"],["sat","HOUSE OF FORTUNE BY JBL","14:00","14:30","Likki"],["sat","HOUSE OF FORTUNE BY JBL","14:30","15:00","Gaddi"],["sat","HOUSE OF FORTUNE BY JBL","15:00","15:30","Rassix"],["sat","HOUSE OF FORTUNE BY JBL","15:30","16:00","TOO BIASED"],["sat","HOUSE OF FORTUNE BY JBL","16:00","17:00","Yaz."],["sat","HOUSE OF FORTUNE BY JBL","17:00","18:00","Carly Wilford"],["sat","HOUSE OF FORTUNE BY JBL","18:00","19:00","Mosimann"],["sat","HOUSE OF FORTUNE BY JBL","19:00","20:00","Nosefin"],["sat","HOUSE OF FORTUNE BY JBL","20:00","21:00",TBA],["sat","HOUSE OF FORTUNE BY JBL","21:00","22:00","ATKÖ"],
+// ---- SUNDAY ----
+["sun","MAINSTAGE","12:00","14:30","DISCOVERY"],["sun","MAINSTAGE","14:30","15:30","Odd Mob"],["sun","MAINSTAGE","15:30","16:30","Cyril"],["sun","MAINSTAGE","16:30","17:30","Lucas & Steve"],["sun","MAINSTAGE","17:35","18:35","Chase & Status (DJ set)"],["sun","MAINSTAGE","18:40","19:40","Sara Landry"],["sun","MAINSTAGE","19:40","20:40","Afrojack, R3hab"],["sun","MAINSTAGE","20:40","21:40","Lost Frequencies"],["sun","MAINSTAGE","21:45","22:45","Steve Aoki"],["sun","MAINSTAGE","22:50","23:50","Martin Garrix"],
+["sun","FREEDOM BY BUD","12:00","13:30","Laura Hoogland"],["sun","FREEDOM BY BUD","13:30","15:00","Axel Haube"],["sun","FREEDOM BY BUD","15:00","16:00","Push only"],["sun","FREEDOM BY BUD","16:00","17:30","Korolova"],["sun","FREEDOM BY BUD","17:30","19:00","Fideles"],["sun","FREEDOM BY BUD","19:00","20:30",TBA],["sun","FREEDOM BY BUD","20:30","22:00","ARTBAT"],["sun","FREEDOM BY BUD","22:00","23:30","Amelie Lens"],
+["sun","THE ROSE GARDEN","12:00","13:00","Bassbrain"],["sun","THE ROSE GARDEN","13:00","14:00","Lost Identity"],["sun","THE ROSE GARDEN","14:00","15:00","D-Charged b2b Serzo"],["sun","THE ROSE GARDEN","15:00","16:00","Mark With a K & MC Chucky"],["sun","THE ROSE GARDEN","16:00","17:00","Hard Driver"],["sun","THE ROSE GARDEN","17:00","18:00","The Purge"],["sun","THE ROSE GARDEN","18:00","19:00","Sound Rush"],["sun","THE ROSE GARDEN","19:00","20:00","Coone"],["sun","THE ROSE GARDEN","20:00","21:30","Da Tweekaz"],["sun","THE ROSE GARDEN","21:30","22:15","Warface"],["sun","THE ROSE GARDEN","22:15","23:00","The Straikerz"],
+["sun","ELIXIR","13:00","14:30","Dino"],["sun","ELIXIR","14:30","16:00","REEZE"],["sun","ELIXIR","16:00","17:00","Lennert Wolfs"],["sun","ELIXIR","17:00","18:30","Karakals"],["sun","ELIXIR","18:30","19:30","Vikkstar"],["sun","ELIXIR","19:30","21:00","Kav Verhouzer & de Hofnar presents: Eurodance"],["sun","ELIXIR","21:00","22:00","Jaël Ost & MagiK"],["sun","ELIXIR","22:00","00:00","Michael Amani"],
+["sun","CAGE","12:00","13:30","Amalie"],["sun","CAGE","13:30","15:00","Netty Hugo"],["sun","CAGE","15:00","17:00","Amotik"],["sun","CAGE","17:00","19:00","Quelza"],["sun","CAGE","19:00","21:00","Blasha & Allatt"],["sun","CAGE","21:00","23:00","Freddy K"],
+["sun","THE RAVE CAVE","13:00","15:00","Benny Plays"],["sun","THE RAVE CAVE","15:00","16:00","EME"],["sun","THE RAVE CAVE","16:00","17:00","Kriss Reeve"],["sun","THE RAVE CAVE","17:00","18:00","Muze"],["sun","THE RAVE CAVE","18:00","19:00","Mr. Rewind"],["sun","THE RAVE CAVE","19:00","20:00","Neon, D. Guaetta"],["sun","THE RAVE CAVE","20:00","21:00","Hyalyte"],["sun","THE RAVE CAVE","21:00","22:00","Leenders"],["sun","THE RAVE CAVE","22:00","23:00","DXNØ"],
+["sun","PLANAXIS","12:00","13:00","Olivex"],["sun","PLANAXIS","13:00","15:00","Okayval"],["sun","PLANAXIS","15:00","16:00","ANAYA"],["sun","PLANAXIS","16:00","17:00","Vassy"],["sun","PLANAXIS","17:00","18:00","Yves V, StadiumX"],["sun","PLANAXIS","18:00","19:00","Sick individuals"],["sun","PLANAXIS","19:00","20:00","Deorro"],["sun","PLANAXIS","20:00","21:00","Laidback Luke"],["sun","PLANAXIS","21:00","22:00","Superheroes"],["sun","PLANAXIS","22:00","23:00","Quintino"],["sun","PLANAXIS","23:00","23:50","Chuckie"],
+["sun","MELODIA BY CORONA","12:00","14:00","Dominico"],["sun","MELODIA BY CORONA","14:00","15:30","Bobbi Antonni"],["sun","MELODIA BY CORONA","15:30","16:30","Cristiano Da Silva"],["sun","MELODIA BY CORONA","16:30","17:30","Rayco Santos"],["sun","MELODIA BY CORONA","17:30","18:30","Valentín Huedo"],["sun","MELODIA BY CORONA","18:30","19:30","Alex Kennon"],["sun","MELODIA BY CORONA","19:30","20:30","Oriol Calvo"],["sun","MELODIA BY CORONA","20:30","22:00","Delafino, Luna Fino"],["sun","MELODIA BY CORONA","22:00","23:00","Eli Rojas"],
+["sun","CELESTIA BY KUCOIN","12:30","13:30","Mendosa"],["sun","CELESTIA BY KUCOIN","13:30","15:00","Lisa Korver"],["sun","CELESTIA BY KUCOIN","15:00","16:30","Newtone"],["sun","CELESTIA BY KUCOIN","16:30","18:00","Kyle Starkey"],["sun","CELESTIA BY KUCOIN","18:00","19:30","Paige Tomlinson, Bella Claxton"],["sun","CELESTIA BY KUCOIN","19:30","21:00","Morgan Seatree"],["sun","CELESTIA BY KUCOIN","21:00","22:30","HU"],
+["sun","ATMOSPHERE","12:00","13:30","Mirage"],["sun","ATMOSPHERE","13:30","15:00","Rianna Holley"],["sun","ATMOSPHERE","15:00","16:30","Portex"],["sun","ATMOSPHERE","16:30","18:00","Alycia Bezgo, BIIANCO"],["sun","ATMOSPHERE","18:00","19:30","Adrián Mills"],["sun","ATMOSPHERE","19:30","21:00","Nikolina"],["sun","ATMOSPHERE","21:00","22:30","Trym"],["sun","ATMOSPHERE","22:30","23:55","Kobosil"],
+["sun","CORE","12:00","13:30","Catalina"],["sun","CORE","13:30","15:30","Kellar"],["sun","CORE","15:30","17:00","Saidah"],["sun","CORE","17:00","18:30","Helena Lauwaert"],["sun","CORE","18:30","20:30","Lammer"],["sun","CORE","20:30","22:00","Benwal, LB aka LABAT"],["sun","CORE","22:00","23:50","Malugi"],
+["sun","CRYSTAL GARDEN","12:00","15:00","Franc Fala, Benja"],["sun","CRYSTAL GARDEN","15:00","16:30","Bhaskar"],["sun","CRYSTAL GARDEN","16:30","18:00","Brina Knauss"],["sun","CRYSTAL GARDEN","18:00","19:30","Like Mike"],["sun","CRYSTAL GARDEN","19:30","21:30","Mind Against"],["sun","CRYSTAL GARDEN","21:30","00:00","Kevin de Vries, Meduza"],
+["sun","THE GREAT LIBRARY","12:00","13:00","Zero Gravity"],["sun","THE GREAT LIBRARY","13:00","14:00","Lucca Van Damme"],["sun","THE GREAT LIBRARY","14:00","15:00","Diego Miranda, Jerry Davila"],["sun","THE GREAT LIBRARY","15:00","16:00","Darren Styles"],["sun","THE GREAT LIBRARY","16:00","17:00","Kaaze"],["sun","THE GREAT LIBRARY","17:00","18:00","Paris Hilton"],["sun","THE GREAT LIBRARY","18:00","19:00","Joel Corry"],["sun","THE GREAT LIBRARY","19:00","20:00","NERVO"],["sun","THE GREAT LIBRARY","20:00","21:00","Nico Moreno"],["sun","THE GREAT LIBRARY","21:00","22:00","Bassjackers"],["sun","THE GREAT LIBRARY","22:00","23:00","Dimitri Vegas, Nico Moreno"],["sun","THE GREAT LIBRARY","23:00","23:55","Brennan Heart"],
+["sun","MOOSE BAR","12:00","16:00","MR. E."],["sun","MOOSE BAR","16:00","19:00","Brian"],["sun","MOOSE BAR","19:00","20:00","Peter Wackel"],["sun","MOOSE BAR","20:00","00:00","Jan V"],
+["sun","HOUSE OF FORTUNE BY JBL","13:00","14:00","DJ Lex"],["sun","HOUSE OF FORTUNE BY JBL","14:00","14:30","Mess"],["sun","HOUSE OF FORTUNE BY JBL","14:30","15:00","Sebastian Rivero"],["sun","HOUSE OF FORTUNE BY JBL","15:00","15:30","Emi Navarro"],["sun","HOUSE OF FORTUNE BY JBL","15:30","16:00","Macker"],["sun","HOUSE OF FORTUNE BY JBL","16:00","17:00","The Criminal Sounds"],["sun","HOUSE OF FORTUNE BY JBL","17:00","18:00","DJ F.R.A.N.K"],["sun","HOUSE OF FORTUNE BY JBL","18:00","19:00","Tigerlily"],["sun","HOUSE OF FORTUNE BY JBL","19:00","20:00","Bassjackers"],["sun","HOUSE OF FORTUNE BY JBL","20:00","21:00","Joel Corry"],["sun","HOUSE OF FORTUNE BY JBL","21:00","22:00","The Rocketman"]
+];
+
+const STORE_KEY="tml_w2_plan_v2";
+let selected=new Set(), currentDay="fri", collapsed=new Set(), allCollapsed=false, query="";
+const NOSEL=new Set([TBA,"DISCOVERY"]);
+SETS.forEach(s=>{s.id=s[0]+"|"+s[1]+"|"+s[2]+"|"+s[4];s.day=s[0];s.stage=s[1];s.start=s[2];s.end=s[3];s.artist=s[4];s.tba=NOSEL.has(s.artist);s.sMin=toMin(s.start);s.eMin=toMin(s.end);s.late=(parseInt(s.start,10)<8);});
+function toMin(t){const[h,m]=t.split(":").map(Number);let v=h*60+m;if(h<8)v+=1440;return v;}
+function fmtRange(s){return s.start+"–"+s.end;}
+function lbl(st){return STAGE_LABEL[st]||st;}
+const byId=Object.fromEntries(SETS.map(s=>[s.id,s]));
+
+async function loadPlan(){try{let raw=null;if(window.storage&&window.storage.get){const r=await window.storage.get(STORE_KEY);raw=r&&r.value;}else if(window.localStorage){raw=localStorage.getItem(STORE_KEY);}if(raw){JSON.parse(raw).forEach(id=>{if(byId[id])selected.add(id);});}}catch(e){}}
+async function savePlan(){try{const v=JSON.stringify([...selected]);if(window.storage&&window.storage.set){await window.storage.set(STORE_KEY,v);}else if(window.localStorage){localStorage.setItem(STORE_KEY,v);}}catch(e){}}
+
+const lineupEl=document.getElementById("lineup");
+function dayPicks(d){let n=0;selected.forEach(id=>{if(byId[id].day===d)n++;});return n;}
+function renderDays(){document.getElementById("days").innerHTML=DAYS.map(d=>{const n=dayPicks(d.id);return `<button class="day" data-day="${d.id}" aria-pressed="${d.id===currentDay}"><span class="dow">${d.dow}</span><span class="dnum">${d.num}</span><span class="dpick">${n?n+" picked":""}</span></button>`;}).join("");}
+
+function renderLineup(){
+  const q=query.trim().toLowerCase();let html="",any=false;
+  STAGES.forEach(stage=>{
+    let sets=SETS.filter(s=>s.day===currentDay&&s.stage===stage);
+    if(!sets.length)return;
+    if(q){sets=sets.filter(s=>!s.tba&&s.artist.toLowerCase().includes(q));if(!sets.length)return;}
+    any=true;
+    const isCol=!q&&collapsed.has(stage);
+    const picks=sets.filter(s=>selected.has(s.id)).length;
+    const total=sets.filter(s=>!s.tba).length;
+    html+=`<div class="stage" data-collapsed="${isCol}"><div class="stage-head" data-stage="${esc(stage)}"><span class="stage-name">${esc(lbl(stage))}</span><span class="stage-rule"></span><span class="stage-meta">${picks?`<b>${picks}</b> / `:""}${total} sets</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></div><div class="sets">`;
+    sets.forEach(s=>{
+      if(s.tba){html+=`<div class="set set-tba"><div class="set-time">${fmtRange(s)}</div><div class="set-name">${esc(s.artist)}</div></div>`;}
+      else{const on=selected.has(s.id);html+=`<div class="set" data-id="${esc(s.id)}" data-on="${on}" role="button" tabindex="0" aria-pressed="${on}"><div class="set-time">${fmtRange(s)}</div><div class="set-name">${esc(s.artist)}${s.late?'<span class="late">late</span>':''}</div><div class="add">${on?check():plus()}</div></div>`;}
+    });
+    html+=`</div></div>`;
+  });
+  lineupEl.innerHTML=any?html:`<div class="empty-search">No artists match “${esc(query)}” on ${DAYS.find(d=>d.id===currentDay).dow}.</div>`;
+}
+
+function computeClashes(items){const c=new Set();for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(a.sMin<b.eMin&&b.sMin<a.eMin){c.add(a.id);c.add(b.id);}}return c;}
+function renderPlan(){
+  const body=document.getElementById("planBody"),stats=document.getElementById("planStats"),clearBtn=document.getElementById("clearAll");
+  const chosen=SETS.filter(s=>selected.has(s.id));
+  if(!chosen.length){body.innerHTML=`<div class="empty-plan"><div class="ico">✦</div><h3>No sets picked yet</h3><p>Tap artists in the line-up to build your weekend. Your picks show here as a timeline, with clashes flagged.</p></div>`;stats.textContent="";clearBtn.style.display="none";return;}
+  clearBtn.style.display="block";
+  let totalClash=0,html="";
+  DAYS.forEach(d=>{
+    const items=chosen.filter(s=>s.day===d.id).sort((a,b)=>a.sMin-b.sMin);
+    if(!items.length)return;
+    const clash=computeClashes(items);
+    totalClash+=items.filter(s=>clash.has(s.id)).length;
+    html+=`<div class="plan-day"><div class="plan-day-h"><span>${d.dow}</span><span class="pdnum">${d.num} Jul</span><span class="rule"></span><span style="font-size:12px;color:var(--muted)">${items.length} set${items.length>1?"s":""}</span></div><div class="timeline">`;
+    items.forEach(s=>{const isC=clash.has(s.id);html+=`<div class="pset" data-clash="${isC}"><div class="pset-time">${fmtRange(s)}</div><div class="pset-main"><div class="pset-name">${esc(s.artist)}${s.late?'<span class="late">late</span>':''}</div><div class="pset-stage">${esc(lbl(s.stage))}${isC?' · <span class="clash-tag">clash</span>':''}</div></div><button class="remove" data-remove="${esc(s.id)}" aria-label="Remove ${esc(s.artist)}">${x()}</button></div>`;});
+    html+=`</div></div>`;
+  });
+  body.innerHTML=html;
+  const c=chosen.length,dn=new Set(chosen.map(s=>s.day)).size;
+  stats.innerHTML=`${c} set${c>1?"s":""} across ${dn} day${dn>1?"s":""}`+(totalClash?` · <span class="clash-n">${totalClash} in clashes</span>`:` · no clashes`);
+}
+
+function plus(){return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>';}
+function check(){return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>';}
+function x(){return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function toggle(id){if(selected.has(id))selected.delete(id);else selected.add(id);savePlan();updateCounts();renderLineup();}
+function remove(id){selected.delete(id);savePlan();updateCounts();renderPlan();}
+function updateCounts(){document.getElementById("planCount").textContent=selected.size;renderDays();}
+
+lineupEl.addEventListener("click",e=>{const h=e.target.closest(".stage-head");if(h){const st=h.dataset.stage;if(collapsed.has(st))collapsed.delete(st);else collapsed.add(st);renderLineup();return;}const set=e.target.closest(".set[data-id]");if(set)toggle(set.dataset.id);});
+lineupEl.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("set")){e.preventDefault();toggle(e.target.dataset.id);}});
+document.getElementById("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;currentDay=b.dataset.day;renderDays();renderLineup();window.scrollTo({top:0,behavior:"smooth"});});
+document.getElementById("planBody").addEventListener("click",e=>{const r=e.target.closest("[data-remove]");if(r)remove(r.dataset.remove);});
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value;renderLineup();});
+document.getElementById("collapseBtn").addEventListener("click",()=>{allCollapsed=!allCollapsed;collapsed=allCollapsed?new Set(STAGES):new Set();document.getElementById("collapseBtn").textContent=allCollapsed?"Expand all":"Collapse all";renderLineup();});
+document.getElementById("clearAll").addEventListener("click",()=>{if(confirm("Remove all "+selected.size+" picks from your plan?")){selected.clear();savePlan();updateCounts();renderPlan();}});
+
+const vLineup=document.getElementById("view-lineup"),vPlan=document.getElementById("view-plan");
+const tL=document.getElementById("tab-lineup"),tP=document.getElementById("tab-plan");
+function show(v){const p=v==="plan";vPlan.style.display=p?"block":"none";vLineup.style.display=p?"none":"block";tP.setAttribute("aria-selected",p);tL.setAttribute("aria-selected",!p);if(p)renderPlan();window.scrollTo({top:0,behavior:"instant"});}
+tL.addEventListener("click",()=>show("lineup"));
+tP.addEventListener("click",()=>show("plan"));
+
+(async function init(){await loadPlan();renderDays();renderLineup();updateCounts();})();
+</script>
+</body>
+</html>
